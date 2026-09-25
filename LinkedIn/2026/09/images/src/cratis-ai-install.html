@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; }
+  .flow { display: grid; grid-template-columns: 262px 46px 318px 46px minmax(0,1fr); align-items: stretch; }
+  .arrow { display: grid; place-items: center; }
+  .arrow svg { width: 52px; height: 40px; }
+  .corpus .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 2px dashed #d9dde5; font-size: 18px; font-weight: 600; }
+  .corpus .stat:last-of-type { border-bottom: none; }
+  .corpus .stat b { font-size: 28px; font-weight: 900; color: var(--blue); }
+  .q { border: 2.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 3px 3px 0 rgba(22,24,29,.12); }
+  .q:last-child { margin-bottom: 0; }
+  .q .qt { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; margin-bottom: 9px; }
+  .q .qt .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt { font-size: 13.5px; font-weight: 600; padding: 3px 9px; border-radius: 7px; border: 1.8px solid #b9bfca; background: #fff; }
+  .opt.on { border-color: var(--line); background: var(--ink); color: #fff; }
+  .q.orange { background: var(--orange-bg); } .q.purple { background: var(--purple-bg); } .q.green { background: var(--green-bg); }
+  .tree { font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75; }
+  .tree .f { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .ico { width: 18px; height: 18px; flex: none; }
+  .tree .d { font-weight: 700; }
+  .tree .note { font-family: 'Inter'; font-size: 13px; color: var(--muted); margin-left: auto; font-weight: 500; }
+  .tree .ind { padding-left: 22px; }
+  .links { margin-top: 12px; border-top: 2px dashed #d9dde5; padding-top: 12px; }
+  .links .lt { font-weight: 800; font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .lk { display: grid; grid-template-columns: 96px 1fr; white-space: nowrap; font-family: 'JetBrains Mono'; font-size: 13.5px; line-height: 1.85; }
+  .lk span:first-child { font-family: 'Inter'; font-weight: 700; }
+  .lk .p { color: var(--teal); }
+  .bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 22px; }
+  .cmd { border: 2.5px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; box-shadow: 3px 3px 0 rgba(22,24,29,.12); }
+  .cmd .c { font-family: 'JetBrains Mono'; font-weight: 700; font-size: 17px; background: var(--ink); color: #74d6a2; display: inline-block; padding: 4px 10px; border-radius: 7px; margin-bottom: 8px; }
+  .cmd p { font-size: 15.5px; color: var(--muted); line-height: 1.4; font-weight: 500; }
+  .hand-note { position: absolute; right: 70px; top: 36px; transform: rotate(-4deg); text-align: right; }
+</style></head>
+<body>
+<div class="header">
+  <div>
+    <div class="title"><div class="bar"></div><h1>How <span class="chip mono" style="font-size:44px">cratis ai install</span> works</h1></div>
+  </div>
+</div>
+<div class="subtitle">One corpus. Three questions. Only what your repository actually needs.</div>
+<div class="hand hand-note">pick your mix,<br>skip the rest ↓</div>
+
+<div class="flow">
+  <!-- 1: corpus -->
+  <div class="panel corpus">
+    <div class="ph"><span class="n">1</span>The corpus</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div class="tile blue" style="min-width:0;padding:8px"><svg viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="1.8"><path d="M4 5h6l2 2h8v12H4z"/><path d="M8 12h8M8 15h5"/></svg></div>
+      <div><div class="mono" style="font-weight:700;font-size:16px">Cratis/AI</div><div style="font-size:13.5px;color:var(--muted)">main branch, fetched on demand</div></div>
+    </div>
+    <div class="stat">skills <b>68</b></div>
+    <div class="stat">rules <b>45</b></div>
+    <div class="stat">agents <b>12</b></div>
+    <div class="stat">prompts <b>18</b></div>
+    <div class="stat">profiles <b>72</b></div>
+    <div class="caption" style="text-align:left">~436k tokens if you took it all. Nobody should.</div>
+  </div>
+
+  <div class="arrow"><svg viewBox="0 0 52 40"><path d="M4 20h38M30 8l14 12-14 12" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- 2: wizard -->
+  <div class="panel purple">
+    <div class="ph"><span class="n">2</span>The wizard</div>
+    <div class="q orange">
+      <div class="qt"><span class="n">?</span>Which harnesses?</div>
+      <div class="opts"><span class="opt on">claude</span><span class="opt on">copilot</span><span class="opt">cursor</span><span class="opt">codex</span><span class="opt">opencode</span><span class="opt">pi</span></div>
+    </div>
+    <div class="q purple">
+      <div class="qt"><span class="n">?</span>Which profiles?</div>
+      <div class="opts"><span class="opt on">cratis/application/csharp</span><span class="opt">cratis/chronicle</span><span class="opt">cratis/engineering</span><span class="opt">cratis/documentation</span><span class="opt">… 72</span></div>
+    </div>
+    <div class="q green">
+      <div class="qt"><span class="n">?</span>Which languages?</div>
+      <div class="opts"><span class="opt on">csharp</span><span class="opt on">typescript</span><span class="opt">kotlin</span><span class="opt">elixir</span><span class="opt">java</span><span class="opt">python</span><span class="opt">…</span></div>
+    </div>
+  </div>
+
+  <div class="arrow"><svg viewBox="0 0 52 40"><path d="M4 20h38M30 8l14 12-14 12" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <!-- 3: repo -->
+  <div class="panel green">
+    <div class="ph"><span class="n">3</span>Your repository</div>
+    <div class="tree">
+      <div class="f d"><svg class="ico" viewBox="0 0 24 24" fill="#fff1dc" stroke="#16181d" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg> .cratis/</div>
+      <div class="f ind"><svg class="ico" viewBox="0 0 24 24" fill="#e7efff" stroke="#16181d" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/></svg> ai.json <span class="note">your selection</span></div>
+      <div class="f ind"><svg class="ico" viewBox="0 0 24 24" fill="#e2f6ec" stroke="#16181d" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none"/></svg> ai.manifest.json <span class="note">lock + hashes</span></div>
+      <div class="f ind d"><svg class="ico" viewBox="0 0 24 24" fill="#fff1dc" stroke="#16181d" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"/></svg> ai/ <span class="note">the one copy</span></div>
+      <div class="f ind" style="padding-left:44px">rules · skills · agents …</div>
+    </div>
+    <div class="links">
+      <div class="lt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a8c95" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Symlinked per harness</div>
+      <div class="lk"><span>Claude</span><span class="p">.claude/</span></div>
+      <div class="lk"><span>Copilot</span><span class="p">.github/</span></div>
+      <div class="lk"><span>Cursor</span><span class="p">.cursor/</span></div>
+      <div class="lk"><span>Codex</span><span class="p">AGENTS.md · .agents/skills</span></div>
+      <div class="lk"><span>OpenCode</span><span class="p">.opencode/</span></div>
+      <div class="lk"><span>Pi</span><span class="p">.pi/</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="cmd"><div class="c">cratis ai update</div><p>Re-reads <span class="mono">ai.json</span>, pulls the latest corpus, refuses to overwrite files you edited.</p></div>
+  <div class="cmd"><div class="c">cratis ai status</div><p>Shows revision, updates and drift. Exits non-zero on drift, so it doubles as a CI check.</p></div>
+  <div class="cmd"><div class="c">rules/project.md</div><p>Your project specifics. Never in the manifest, never touched by update or uninstall.</p></div>
+</div>
+
+<div class="footer"><span>Agentic Engineering in Action · <b>Einar Ingebrigtsen</b></span><span>cratis.io/cli/ai</span></div>
+</body></html>

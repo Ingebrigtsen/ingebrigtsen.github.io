@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; }
+  .net { position: relative; height: 470px; border: 2.5px solid var(--orange); border-radius: 18px; background: #fff; overflow: hidden; }
+  .net .ph { position: absolute; left: 20px; top: 18px; display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 7px 16px; border-radius: 8px; font-weight: 800; font-size: 22px; z-index: 3; }
+  .net svg.wires { position: absolute; inset: 0; z-index: 1; }
+  .node { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+  .node .tile { min-width: 0; padding: 8px 12px; font-size: 15px; }
+  .node .tile svg { width: 26px; height: 26px; }
+  .src .tile { padding: 12px 18px; font-size: 18px; border-width: 3px; }
+  .src .tile svg { width: 34px; height: 34px; }
+  .badge { position: absolute; z-index: 3; font-size: 14px; font-weight: 700; background: var(--ink); color: #fff; padding: 4px 10px; border-radius: 20px; }
+  .commit { position: absolute; z-index: 3; font-family: 'JetBrains Mono'; font-size: 13.5px; background: #1d2129; color: #74d6a2; padding: 8px 12px; border-radius: 9px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+  .step { border: 2.5px solid var(--line); border-radius: 14px; background: #fff; padding: 14px; box-shadow: 3px 3px 0 rgba(22,24,29,.12); }
+  .step .st { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 17.5px; margin-bottom: 8px; line-height: 1.15; }
+  .step .st .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; }
+  .step p { font-size: 14.5px; color: var(--muted); line-height: 1.4; font-weight: 500; }
+  .step .code { font-size: 12px; padding: 9px 10px; margin-top: 10px; line-height: 1.5; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .stat { border-radius: 14px; padding: 12px 16px; border: 2.5px solid var(--line); }
+  .stat b { display: block; font-size: 36px; font-weight: 900; letter-spacing: -1px; }
+  .stat span { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+</style></head>
+<body>
+<div class="header">
+  <div class="title"><div class="bar" style="background:var(--orange)"></div><h1>How we kept <span class="chip orange">34 repos</span> in sync</h1></div>
+</div>
+<div class="subtitle">Edit the AI corpus anywhere. GitHub Actions broadcasts it everywhere. What could go wrong?</div>
+
+<div class="net">
+  <div class="ph">Any repo can be the source</div>
+  <svg class="wires" viewBox="0 0 1104 470">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e08a1e"/></marker>
+      <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9bfca"/></marker>
+    </defs>
+    <g stroke="#d9dde5" stroke-width="1.6" stroke-dasharray="4 5" fill="none">
+      <path d="M720 95 L880 165"/><path d="M880 165 L990 250"/><path d="M990 250 L880 335"/><path d="M880 335 L720 405"/>
+      <path d="M720 95 L990 250"/><path d="M720 405 L990 250"/><path d="M880 165 L880 335"/><path d="M720 95 L880 335"/><path d="M720 405 L880 165"/><path d="M720 95 L720 405"/>
+      <path d="M990 250 L1040 420"/><path d="M880 335 L1040 420"/>
+    </g>
+    <g stroke="#e08a1e" stroke-width="3" fill="none" marker-end="url(#a)">
+      <path d="M300 240 C 430 150, 540 100, 668 95"/>
+      <path d="M300 245 C 480 190, 680 165, 796 165"/>
+      <path d="M300 250 L 954 250"/>
+      <path d="M300 255 C 480 310, 680 335, 792 335"/>
+      <path d="M300 260 C 430 350, 540 400, 666 405"/>
+    </g>
+    <path d="M690 72 C 540 20, 330 40, 250 188" stroke="#d9534f" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+    <g stroke="#d9534f" stroke-width="3.5" stroke-linecap="round"><path d="M440 30 l16 16M456 30 l-16 16"/></g>
+  </svg>
+
+  <div class="node src" style="left:230px;top:250px">
+    <div class="tile orange"><svg viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10 5"/></svg>Chronicle<small>git push → main</small></div>
+  </div>
+  <div class="badge" style="left:118px;top:318px">touches .github/ .ai/ .claude/</div>
+
+  <div class="node" style="left:720px;top:95px"><div class="tile blue">Arc</div></div>
+  <div class="node" style="left:880px;top:165px"><div class="tile green">Components</div></div>
+  <div class="node" style="left:990px;top:250px"><div class="tile purple">AI</div></div>
+  <div class="node" style="left:880px;top:335px"><div class="tile teal">Fundamentals</div></div>
+  <div class="node" style="left:720px;top:405px"><div class="tile red">Studio</div></div>
+  <div class="node" style="left:1040px;top:420px"><div class="tile grey" style="border-style:dashed">+29 more</div></div>
+
+  <div class="commit" style="left:24px;top:418px">Sync Copilot instructions from Chronicle</div>
+  <div class="hand" style="position:absolute;left:36px;top:92px;color:var(--red);font-size:26px;transform:rotate(-3deg);z-index:3">loop guard: never re-broadcast<br>our own sync commits</div>
+  <div class="hand" style="position:absolute;left:905px;top:30px;font-size:26px;transform:rotate(4deg);z-index:3;text-align:center">…and every one of<br>these can broadcast too</div>
+</div>
+
+<div class="steps">
+  <div class="step" style="background:var(--orange-bg)">
+    <div class="st"><span class="n">1</span>Push to main</div>
+    <p>A thin wrapper in every repo, watching the AI folders.</p>
+    <div class="code"><span class="k">on</span>: push
+  <span class="k">paths</span>: [<span class="s">.ai/**</span>,
+    <span class="s">.github/skills/**</span>, …]
+<span class="k">uses</span>: Cratis/Workflows/…</div>
+  </div>
+  <div class="step" style="background:var(--purple-bg)">
+    <div class="st"><span class="n">2</span>Find the targets</div>
+    <p>List the org, drop archived repos, the source and an ignore list. Skip if the commit is itself a sync.</p>
+    <div class="code"><span class="k">gh api</span> orgs/Cratis/repos
+ | jq <span class="s">'select(.archived|not)'</span></div>
+  </div>
+  <div class="step" style="background:var(--blue-bg)">
+    <div class="st"><span class="n">3</span>Package once</div>
+    <p>Filter the corpus paths, apply <span class="mono">.copilot-sync-ignore</span>, normalize symlinks, upload as an artifact.</p>
+  </div>
+  <div class="step" style="background:var(--green-bg)">
+    <div class="st"><span class="n">4</span>Fan out, commit to main</div>
+    <p>A matrix job per repo. Git Data API: blobs, tree, commit, fast-forward. No PRs, no checkout.</p>
+    <div class="code"><span class="k">max-parallel</span>: <span class="g">3</span>
+PATCH refs/heads/main</div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat" style="background:var(--orange-bg)"><b>1,117</b><span>sync commits, Mar to Aug 2026</span></div>
+  <div class="stat" style="background:var(--blue-bg)"><b>513</b><span>of them broadcast from Chronicle</span></div>
+  <div class="stat" style="background:var(--red-bg)"><b>7,000+</b><span>blob writes in a single run</span></div>
+  <div class="stat" style="background:var(--grey-bg)"><b>3,938</b><span>lines deleted when we retired it</span></div>
+</div>
+
+<div class="footer"><span>Agentic Engineering in Action · <b>Einar Ingebrigtsen</b></span><span>github.com/Cratis/Workflows</span></div>
+</body></html>

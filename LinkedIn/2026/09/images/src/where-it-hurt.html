@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .panel { padding: 16px 16px 14px; display: flex; flex-direction: column; }
+  .panel .ph { font-size: 19px; padding: 6px 13px; align-self: flex-start; }
+  .viz { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 190px; position: relative; }
+  .caption { margin-top: 8px; font-size: 14.5px; }
+  .bar { height: 26px; border: 2px solid var(--ink); border-radius: 6px; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 700; margin: 4px 0; }
+  .arr { font-size: 24px; font-weight: 900; }
+  .f { font-family: 'JetBrains Mono'; font-size: 12.5px; border: 2px solid var(--ink); border-radius: 8px; padding: 5px 8px; background: #fff; margin: 4px 0; white-space: nowrap; }
+  .f b { font-family: 'Inter'; font-size: 12px; display: block; color: var(--muted); }
+  .spark { display: flex; align-items: flex-end; gap: 7px; height: 130px; }
+  .spark div { width: 36px; border: 2px solid var(--ink); border-radius: 5px 5px 0 0; background: var(--orange-bg); position: relative; }
+  .spark div span { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 800; }
+  .spark div i { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 12px; font-style: normal; font-weight: 600; color: var(--muted); }
+  .err { font-family: 'JetBrains Mono'; font-size: 12.5px; background: #1d2129; color: #ff8b85; padding: 7px 10px; border-radius: 8px; }
+</style></head>
+<body>
+<div class="header">
+  <div class="title"><div class="bar" style="background:var(--red);width:8px;height:56px;border:none;margin:0;padding:0"></div><h1>Where it <span class="chip red">hurt</span></h1></div>
+</div>
+<div class="subtitle">Six things that told us syncing files around was the wrong abstraction.</div>
+
+<div class="grid">
+  <!-- 1 bloat -->
+  <div class="panel red">
+    <div class="ph"><span class="n">1</span>Context bloat</div>
+    <div class="viz">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:150px">
+          <div class="bar" style="background:var(--blue-bg);width:150px">C# rules</div>
+          <div class="bar" style="background:var(--teal-bg);width:130px">TypeScript</div>
+          <div class="bar" style="background:var(--purple-bg);width:100px">Kotlin</div>
+          <div class="bar" style="background:var(--green-bg);width:90px;border-width:3px">Elixir ✓</div>
+          <div class="bar" style="background:var(--orange-bg);width:140px">every skill</div>
+        </div>
+        <span class="arr">→</span>
+        <div class="tile red" style="min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><path d="M12 7V4"/></svg>agent<small>on an Elixir repo</small></div>
+      </div>
+    </div>
+    <div class="caption">Corpus grew from ~50k to ~290k tokens. Most of it irrelevant to the task at hand.</div>
+  </div>
+
+  <!-- 2 harness drift -->
+  <div class="panel purple">
+    <div class="ph"><span class="n">2</span>Same rule, many shapes</div>
+    <div class="viz" style="flex-direction:column;align-items:stretch">
+      <div class="f"><b>Copilot</b>applyTo: "**/*.cs"</div>
+      <div class="f"><b>Claude</b>paths: ["**/*.cs"]</div>
+      <div class="f"><b>Cursor</b>.cursor/rules/*.mdc</div>
+      <div class="f"><b>Codex</b>AGENTS.md, no globs at all</div>
+    </div>
+    <div class="caption">File-type filtering exists, but not everywhere, and never the same way.</div>
+  </div>
+
+  <!-- 3 echo storms -->
+  <div class="panel orange">
+    <div class="ph"><span class="n">3</span>Commit storms</div>
+    <div class="viz" style="padding-top:18px">
+      <div class="spark">
+        <div style="height:57px"><span>217</span><i>Mar</i></div>
+        <div style="height:56px"><span>215</span><i>Apr</i></div>
+        <div style="height:23px"><span>88</span><i>May</i></div>
+        <div style="height:27px"><span>103</span><i>Jun</i></div>
+        <div style="height:30px"><span>113</span><i>Jul</i></div>
+        <div style="height:100px;background:var(--red-bg)"><span>381</span><i>Aug</i></div>
+      </div>
+    </div>
+    <div class="caption" style="margin-top:22px">"Sync Copilot instructions from …" commits. 139 of them on Aug 18 and 19 alone.</div>
+  </div>
+
+  <!-- 4 project leak -->
+  <div class="panel teal">
+    <div class="ph"><span class="n">4</span>Project specifics leaked</div>
+    <div class="viz">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="tile teal" style="min-width:0">Chronicle<small>PROJECT.md</small></div>
+        <span class="arr" style="color:var(--red)">⇉</span>
+        <div class="tile grey" style="min-width:0">Studio<small>PROJECT.md?</small></div>
+      </div>
+      <div class="hand" style="position:absolute;bottom:6px;font-size:21px;color:var(--red);transform:rotate(-2deg);white-space:nowrap">"reduced to Chronicle's several times over"</div>
+    </div>
+    <div class="caption">The one file meant to be local got broadcast like everything else.</div>
+  </div>
+
+  <!-- 5 symlink collision -->
+  <div class="panel blue">
+    <div class="ph"><span class="n">5</span>Symlink vs. folder</div>
+    <div class="viz" style="flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="f" style="background:var(--blue-bg)"><b>repo A</b>.github/agents → ../.ai</div>
+        <span class="arr">≠</span>
+        <div class="f" style="background:var(--orange-bg)"><b>repo B</b>.github/agents/</div>
+      </div>
+      <div class="err">GitRPC::BadObjectState</div>
+    </div>
+    <div class="caption">Symlinks made multi-harness work. Until two repos disagreed on what a path was.</div>
+  </div>
+
+  <!-- 6 marketplaces -->
+  <div class="panel green">
+    <div class="ph"><span class="n">6</span>Marketplaces</div>
+    <div class="viz" style="flex-direction:column;align-items:stretch">
+      <div class="f">.claude-plugin/marketplace.json</div>
+      <div class="f">.cursor-plugin/marketplace.json</div>
+      <div class="f">.github/plugin/marketplace.json</div>
+      <div class="f">.agents/plugins/marketplace.json</div>
+    </div>
+    <div class="caption">Great for reach. But skills only, all or nothing, and every harness its own format.</div>
+  </div>
+</div>
+
+<div class="footer"><span>Agentic Engineering in Action · <b>Einar Ingebrigtsen</b></span><span>github.com/Cratis/AI</span></div>
+</body></html>
