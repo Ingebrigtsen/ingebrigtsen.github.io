@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "contentId": "WEEK51-FRI",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "layout": "normal",
+ "asset": {
+  "id": "WEEK51-FRI",
+  "type": "flow",
+  "product": "Lens",
+  "basis": "source-described",
+  "revisionLabel": "Cratis docs",
+  "hideRevisionLabel": true,
+  "animate": false,
+  "diagram": {
+   "grammar": "fanout",
+   "title": "One popup, four switches",
+   "evidence": "Cratis/Lens README.md",
+   "caveat": {
+    "text": "Behind AuthProxy, Lens uses AuthProxy's endpoints instead.",
+    "evidence": "Cratis/Lens README.md"
+   },
+   "nodes": [
+    {
+     "id": "src",
+     "label": "Lens in your browser",
+     "icon": "search",
+     "role": "request",
+     "evidence": "Cratis/Lens README.md"
+    },
+    {
+     "id": "t",
+     "label": "Tenant",
+     "icon": "building",
+     "role": "store",
+     "evidence": "Cratis/Lens README.md"
+    },
+    {
+     "id": "u",
+     "label": "User",
+     "icon": "user",
+     "role": "external",
+     "evidence": "Cratis/Lens README.md"
+    },
+    {
+     "id": "r",
+     "label": "Rehearsal",
+     "icon": "git-branch",
+     "role": "success",
+     "evidence": "Cratis/Lens README.md"
+    },
+    {
+     "id": "a",
+     "label": "Availability",
+     "icon": "layers",
+     "role": "neutral",
+     "evidence": "Cratis/Lens README.md"
+    }
+   ],
+   "edges": [
+    {
+     "from": "src",
+     "to": "t",
+     "label": "x-cratis-tenant-id",
+     "evidence": "Cratis/Lens README.md",
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "Scoped",
+      "evidence": "Cratis/Lens README.md"
+     }
+    },
+    {
+     "from": "src",
+     "to": "u",
+     "label": "identity headers",
+     "evidence": "Cratis/Lens README.md",
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "Acting as",
+      "evidence": "Cratis/Lens README.md"
+     }
+    },
+    {
+     "from": "src",
+     "to": "r",
+     "label": "x-cratis-rehearsal",
+     "evidence": "Cratis/Lens README.md",
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "Watermark",
+      "evidence": "Cratis/Lens README.md"
+     }
+    },
+    {
+     "from": "src",
+     "to": "a",
+     "label": "overrides header",
+     "evidence": "Cratis/Lens README.md",
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "Just you",
+      "evidence": "Cratis/Lens README.md"
+     }
+    }
+   ]
+  }
+ }
+}
