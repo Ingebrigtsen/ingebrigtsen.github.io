@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "contentId": "WEEK51-THU",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "layout": "normal",
+ "leadInfographic": true,
+ "asset": {
+  "id": "WEEK51-THU",
+  "type": "flow",
+  "product": "Localization",
+  "basis": "source-described",
+  "revisionLabel": "Arc localization v1",
+  "hideRevisionLabel": true,
+  "animate": false,
+  "diagram": {
+   "grammar": "editorial",
+   "typeScale": "large",
+   "title": "Every message finds a home",
+   "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution",
+   "caveat": {
+    "text": "Catalogs may be partial; the chain fills the gaps.",
+    "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution",
+    "onImage": false
+   },
+   "panels": [
+    {
+     "id": "c1",
+     "x": 120,
+     "y": 215,
+     "w": 840,
+     "h": 130,
+     "kind": "card",
+     "role": "blue",
+     "number": "1",
+     "numberInline": true,
+     "eyebrow": "Ask for",
+     "text": "fr-CA",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "id": "c2",
+     "x": 120,
+     "y": 395,
+     "w": 840,
+     "h": 130,
+     "kind": "card",
+     "role": "teal",
+     "number": "2",
+     "numberInline": true,
+     "eyebrow": "Then the parent",
+     "text": "fr",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "id": "c3",
+     "x": 120,
+     "y": 575,
+     "w": 840,
+     "h": 130,
+     "kind": "card",
+     "role": "amber",
+     "number": "3",
+     "numberInline": true,
+     "eyebrow": "Then your default",
+     "text": "nb",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "id": "c4",
+     "x": 120,
+     "y": 755,
+     "w": 840,
+     "h": 130,
+     "kind": "card",
+     "role": "green",
+     "number": "4",
+     "numberInline": true,
+     "eyebrow": "Last",
+     "text": "Built-in English",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "x": 30,
+     "y": 960,
+     "w": 1020,
+     "h": 120,
+     "kind": "note",
+     "role": "slate",
+     "align": "center",
+     "text": "Resolved per message. Never fr-FR for fr-CA.",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    }
+   ],
+   "connectors": [
+    {
+     "from": "c1",
+     "to": "c2",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "from": "c2",
+     "to": "c3",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    },
+    {
+     "from": "c3",
+     "to": "c4",
+     "evidence": "Cratis/Arc Specifications/localization/v1/README.md catalog resolution"
+    }
+   ]
+  }
+ }
+}
