@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "contentId": "WEEK51-TUE",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "layout": "normal",
+ "asset": {
+  "id": "WEEK51-TUE",
+  "type": "comparison",
+  "product": "Rehearsals",
+  "basis": "source-described",
+  "revisionLabel": "Cratis docs",
+  "hideRevisionLabel": true,
+  "animate": false,
+  "diagram": {
+   "grammar": "comparison",
+   "title": "A stage is not a deployment",
+   "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md",
+   "caveat": {
+    "text": "Merging into production is off unless allowed.",
+    "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+   },
+   "sections": [
+    {
+     "title": "Environments",
+     "description": "Staging is a second deployment",
+     "highlight": "second deployment",
+     "role": "neutral",
+     "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md",
+     "nodes": [
+      {
+       "id": "e0",
+       "label": "Second deployment",
+       "icon": "box",
+       "role": "request",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "id": "e1",
+       "label": "Second config",
+       "icon": "file-check",
+       "role": "request",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "id": "e2",
+       "label": "Drifts from prod",
+       "icon": "triangle-alert",
+       "role": "neutral",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      }
+     ],
+     "edges": [
+      {
+       "from": "e0",
+       "to": "e1",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "from": "e1",
+       "to": "e2",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      }
+     ],
+     "outcome": {
+      "status": "neutral",
+      "glyph": "\u25cb",
+      "word": "Drift",
+      "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+     }
+    },
+    {
+     "title": "Rehearsals",
+     "description": "Production, selected per request",
+     "highlight": "selected per request",
+     "role": "success",
+     "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md",
+     "nodes": [
+      {
+       "id": "r0",
+       "label": "Declared in the model",
+       "icon": "file-code",
+       "role": "store",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "id": "r1",
+       "label": "Own data and config",
+       "icon": "database",
+       "role": "store",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "id": "r2",
+       "label": "Gated like a command",
+       "icon": "shield-check",
+       "role": "success",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      }
+     ],
+     "edges": [
+      {
+       "from": "r0",
+       "to": "r1",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      },
+      {
+       "from": "r1",
+       "to": "r2",
+       "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+      }
+     ],
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "One stage",
+      "evidence": "Cratis/Arc Documentation/backend/csharp/rehearsals/index.md"
+     }
+    }
+   ]
+  }
+ }
+}
