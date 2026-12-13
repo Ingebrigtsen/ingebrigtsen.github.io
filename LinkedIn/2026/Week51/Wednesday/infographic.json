@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "contentId": "WEEK51-WED",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "layout": "normal",
+ "asset": {
+  "id": "WEEK51-WED",
+  "type": "flow",
+  "product": "Chronicle",
+  "basis": "source-described",
+  "revisionLabel": "Cratis docs",
+  "hideRevisionLabel": true,
+  "animate": false,
+  "diagram": {
+   "grammar": "sequence",
+   "title": "Branch, try it, decide later",
+   "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md",
+   "caveat": {
+    "text": "Merge fails if production changed that event source meanwhile.",
+    "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "label": "Production events",
+     "icon": "database",
+     "role": "store",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "id": "n2",
+     "label": "Start branch with lease",
+     "icon": "git-branch",
+     "role": "external",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "id": "n3",
+     "label": "Work without effects",
+     "icon": "workflow",
+     "role": "request",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "id": "n4",
+     "label": "Origin",
+     "icon": "database",
+     "role": "success",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "id": "n5",
+     "label": "Branch storage",
+     "icon": "archive",
+     "role": "failure",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "id": "n6",
+     "label": "Until renewed",
+     "icon": "lock",
+     "role": "neutral",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    }
+   ],
+   "edges": [
+    {
+     "from": "n1",
+     "to": "n2",
+     "number": "1",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "number": "2",
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "label": "merge",
+     "outcome": {
+      "status": "success",
+      "glyph": "\u2713",
+      "word": "Appended",
+      "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+     },
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "from": "n3",
+     "to": "n5",
+     "label": "discard",
+     "outcome": {
+      "status": "failure",
+      "glyph": "\u2715",
+      "word": "Deleted",
+      "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+     },
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    },
+    {
+     "from": "n3",
+     "to": "n6",
+     "label": "lease expires",
+     "outcome": {
+      "status": "neutral",
+      "glyph": "\u25cb",
+      "word": "Read-only",
+      "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+     },
+     "evidence": "Cratis/Chronicle.TypeScript Documentation/rehearsals.md"
+    }
+   ]
+  }
+ }
+}
