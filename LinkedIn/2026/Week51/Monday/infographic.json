@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "contentId": "WEEK51-MON",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "layout": "normal",
+ "asset": {
+  "id": "WEEK51-MON",
+  "type": "flow",
+  "product": "Availability",
+  "basis": "source-described",
+  "revisionLabel": "Screenplay and Arc docs",
+  "hideRevisionLabel": true,
+  "animate": false,
+  "diagram": {
+   "grammar": "gates",
+   "title": "Is it there? Then, may you?",
+   "evidence": "Cratis/Screenplay docs/screenplay/availability.md",
+   "caveat": {
+    "text": "Unknown decisions never open a gate.",
+    "evidence": "Cratis/Arc Documentation/backend/csharp/availability.md"
+   },
+   "nodes": [
+    {
+     "id": "req",
+     "label": "Command or query",
+     "icon": "send",
+     "role": "request",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    },
+    {
+     "id": "sus",
+     "label": "Suspended?",
+     "icon": "lock",
+     "role": "external",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    },
+    {
+     "id": "av",
+     "label": "Available for you?",
+     "icon": "key-round",
+     "role": "external",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    },
+    {
+     "id": "auth",
+     "label": "Authorized?",
+     "icon": "shield-check",
+     "role": "external",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    }
+   ],
+   "edges": [
+    {
+     "from": "req",
+     "to": "sus",
+     "number": "1",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    },
+    {
+     "from": "sus",
+     "to": "av",
+     "number": "2",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    },
+    {
+     "from": "av",
+     "to": "auth",
+     "number": "3",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+    }
+   ],
+   "rejections": [
+    {
+     "from": "sus",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md",
+     "outcome": {
+      "status": "failure",
+      "glyph": "\u2715",
+      "word": "Suspended",
+      "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+     }
+    },
+    {
+     "from": "av",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md",
+     "outcome": {
+      "status": "failure",
+      "glyph": "\u2715",
+      "word": "Not available",
+      "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+     }
+    },
+    {
+     "from": "auth",
+     "evidence": "Cratis/Screenplay docs/screenplay/availability.md",
+     "outcome": {
+      "status": "failure",
+      "glyph": "\u2715",
+      "word": "Forbidden",
+      "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+     }
+    }
+   ],
+   "successEdge": {
+    "from": "auth",
+    "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+   },
+   "success": {
+    "status": "success",
+    "glyph": "\u2713",
+    "word": "Runs",
+    "evidence": "Cratis/Screenplay docs/screenplay/availability.md"
+   }
+  }
+ }
+}
