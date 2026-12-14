@@ -1,6 +1,6 @@
 ---
 date: "2026-12-18"
-title: "Lens: the camera you watch the rehearsal through"
+title: "Lens: why we built a browser extension for seeing your app as someone else"
 image: infographic.png
 tags:
   - lens
@@ -10,20 +10,28 @@ tags:
 published: false
 ---
 
-One of my favorite developer tools right now is a browser extension that changes who I am.
+"It works for me" is the most expensive sentence in multi-tenant development.
 
-It's called Lens. You open it on a Cratis Arc application, pick a tenant and a user, and every request from that tab carries them. No REST client. No hand-assembled headers. No "let me log out and in as someone else".
+Your application behaves differently depending on who is asking. Which tenant. Which user. Which claims. Which parts are switched on for them. To see what a customer sees, you have to *be* that customer.
 
-Under the hood it's header injection at the boundary: the tenant under `x-cratis-tenant-id`, the identity as forwarded headers. Commands and queries get explorers, so you can fire one and read the response without leaving the page.
+So what do we do? We log out and in again. We dig out a token. We open a REST client and hand-assemble a pile of headers, get one wrong, and lose twenty minutes. Then someone changes the tenant and we start over.
 
-This week it got a lot more interesting, because the platform grew rehearsals and availability, and Lens is how you walk into them.
+It gets worse now that an application can run in rehearsals and have parts switched on and off per audience. There are even more things you need to be able to change to reproduce what somebody is seeing.
 
-Pick a rehearsal and the page reloads inside it, with a watermark that reads REHEARSAL so nobody ever forgets where they are. A rehearsal you can't select is listed anyway, with the reason and who to ask. You can also switch audiences, modules, features and slices on and off for **your browser only**, as far as the application permits.
+That's why we built Lens. It's a browser extension for Cratis Arc applications, and it does one thing: it lets you choose the context, and then every request from that tab carries it.
 
-It only shows you what the host lets you switch. And behind AuthProxy it doesn't send any headers at all (AuthProxy strips them), it uses AuthProxy's own endpoints instead. Lens is a development tool, not a sign-in mechanism, and it's honest about that.
+What it gives you:
 
-The name comes from the family: Chronicle records, Arc shapes the plot, Screenplay is the script, Stage performs it. Lens is the camera.
+**Tenant and user.** Pick them in the popup. The tenant goes out as `x-cratis-tenant-id` and the user as forwarded identity headers.
 
-What do you wish you could switch in your own app without a redeploy?
+**Rehearsals.** Switch the page into one. A watermark says REHEARSAL, so you never forget where you are.
 
-#DeveloperExperience #BrowserExtension #Testing #OpenSource #Cratis
+**Availability.** Switch audiences, modules, features and slices on and off for your browser only, as far as the application permits.
+
+**Explorers.** Run a command or a query and read the response, without leaving the page.
+
+And it's honest about its limits. It only shows what the host lets you switch, and says why when something is unavailable. Behind AuthProxy it sends no headers at all, since AuthProxy strips them, and uses AuthProxy's own endpoints. It's a development tool, not a sign-in mechanism.
+
+How do you reproduce what a specific customer is seeing today?
+
+#DeveloperExperience #MultiTenancy #Debugging #OpenSource #Cratis
